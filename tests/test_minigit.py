@@ -11,7 +11,7 @@ from itertools import permutations
 
 from minigit.cli import Cli
 from minigit.diff import diff_lines
-from minigit.graph import Commit, CommitGraph, ancestors, shortest_path, topological_order
+from minigit.graph import Commit, CommitGraph, ancestors, bfs, shortest_path, topological_order
 from minigit.repository import Repository
 from minigit.sorting import insertion_sort, merge_sort, quick_sort
 
@@ -58,6 +58,12 @@ class GraphTest(unittest.TestCase):
         graph = build({"a": "", "b": "a", "c": "a", "d": "bc", "e": "d", "z": ""})
         self.assertEqual([c.hash for c in ancestors(graph, "e")], ["d", "b", "c", "a"])
         self.assertEqual(ancestors(graph, "a"), [])
+
+    def test_one_search_three_directions(self):
+        graph = build({"a": "", "b": "a", "c": "a", "d": "bc"})
+        self.assertEqual(bfs("b", graph.parents), {"b": 0, "a": 1})
+        self.assertEqual(bfs("b", graph.children), {"b": 0, "d": 1})
+        self.assertEqual(bfs("b", graph.neighbors), {"b": 0, "a": 1, "d": 1, "c": 2})
 
     def test_path_picks_smallest_of_ties(self):
         graph = build({"a": "", "c": "a", "b": "a", "d": "cb", "z": ""})

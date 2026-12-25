@@ -8,7 +8,7 @@ Python 3.10 이상이면 설치할 것이 없습니다.
 
 ```bash
 python3 main.py                  # 실행
-python3 -m unittest              # 자동 테스트 13개
+python3 -m unittest              # 자동 테스트 14개
 python3 -m benchmarks.sorting    # 정렬 성능 비교
 python3 -m benchmarks.search     # 역색인과 순회 검색 비교
 ```

@@ -11,43 +11,43 @@ Initialized repository.
 Current branch: main
 Current user: Alice Kim
 mini-git> commit "Initial commit"
-[main b63d423] Initial commit
+[main 24c637f] Initial commit
 mini-git> branch feature
 Created branch: feature
 mini-git> switch feature
 Switched to branch: feature
 mini-git> commit "Add login feature"
-[feature a0131e3] Add login feature
+[feature 64b9370] Add login feature
 mini-git> commit "Fix login bug"
-[feature abdc3e9] Fix login bug
+[feature 552974b] Fix login bug
 mini-git> switch main
 Switched to branch: main
 mini-git> user Bob
 Current user: Bob
 mini-git> commit "Add payment feature"
-[main 99f0ccd] Add payment feature
+[main 5cb41af] Add payment feature
 mini-git> log
-commit b63d423 (Alice Kim, 2026-12-25 15:21:17)
+commit 24c637f (Alice Kim, 2026-12-25 16:10:58)
     Initial commit
-commit a0131e3 (Alice Kim, 2026-12-25 15:21:18)
+commit 64b9370 (Alice Kim, 2026-12-25 16:10:58)
     Add login feature
-commit 99f0ccd (Bob, 2026-12-25 15:21:18) [HEAD -> main]
+commit 5cb41af (Bob, 2026-12-25 16:10:58) [HEAD -> main]
     Add payment feature
-commit abdc3e9 (Alice Kim, 2026-12-25 15:21:18) [feature]
+commit 552974b (Alice Kim, 2026-12-25 16:10:58) [feature]
     Fix login bug
 mini-git> merge feature
-[main aa02bde] Merge branch 'feature' into main
+[main 0fbf833] Merge branch 'feature' into main
 mini-git> log
-commit b63d423 (Alice Kim, 2026-12-25 15:21:17)
+commit 24c637f (Alice Kim, 2026-12-25 16:10:58)
     Initial commit
-commit a0131e3 (Alice Kim, 2026-12-25 15:21:18)
+commit 64b9370 (Alice Kim, 2026-12-25 16:10:58)
     Add login feature
-commit 99f0ccd (Bob, 2026-12-25 15:21:18)
+commit 5cb41af (Bob, 2026-12-25 16:10:58)
     Add payment feature
-commit abdc3e9 (Alice Kim, 2026-12-25 15:21:18) [feature]
+commit 552974b (Alice Kim, 2026-12-25 16:10:58) [feature]
     Fix login bug
-commit aa02bde (Bob, 2026-12-25 15:21:18) [HEAD -> main]
-    Merge: 99f0ccd abdc3e9
+commit 0fbf833 (Bob, 2026-12-25 16:10:58) [HEAD -> main]
+    Merge: 5cb41af 552974b
     Merge branch 'feature' into main
 ```
 
@@ -72,73 +72,73 @@ Initialized repository.
 Current branch: main
 Current user: Zoe
 mini-git> commit "Initial commit"
-[main 6bf9b67] Initial commit
+[main c0b2f2b] Initial commit
 mini-git> branch feature
 Created branch: feature
 mini-git> switch feature
 Switched to branch: feature
 mini-git> commit "Add login feature"
-[feature 4d6c0db] Add login feature
+[feature 73e7d92] Add login feature
 mini-git> commit "Fix login bug"
-[feature 175c978] Fix login bug
+[feature 34beb6e] Fix login bug
 mini-git> switch main
 Switched to branch: main
 mini-git> user Bob
 Current user: Bob
 mini-git> commit "Add payment feature"
-[main 5d48233] Add payment feature
+[main 5fe718b] Add payment feature
 mini-git> merge feature
-[main a8e5394] Merge branch 'feature' into main
-mini-git> PATH 6bf9b67 a8e5394
-Path: 6bf9b67 -> 5d48233 -> a8e5394
-mini-git> PATH 4d6c0db 5d48233
-Path: 4d6c0db -> 6bf9b67 -> 5d48233
-mini-git> PATH 175c978 175c978
-Path: 175c978
-mini-git> ANCESTORS a8e5394
+[main 9b985b1] Merge branch 'feature' into main
+mini-git> PATH c0b2f2b 9b985b1
+Path: c0b2f2b -> 5fe718b -> 9b985b1
+mini-git> PATH 73e7d92 5fe718b
+Path: 73e7d92 -> c0b2f2b -> 5fe718b
+mini-git> PATH 34beb6e 34beb6e
+Path: 34beb6e
+mini-git> ANCESTORS 9b985b1
 Found 4 ancestors:
-- 5d48233: Add payment feature (Bob)
-- 175c978: Fix login bug (Zoe)
-- 6bf9b67: Initial commit (Zoe)
-- 4d6c0db: Add login feature (Zoe)
-mini-git> ANCESTORS 6bf9b67
+- 5fe718b: Add payment feature (Bob)
+- 34beb6e: Fix login bug (Zoe)
+- c0b2f2b: Initial commit (Zoe)
+- 73e7d92: Add login feature (Zoe)
+mini-git> ANCESTORS c0b2f2b
 No ancestors
 mini-git> SEARCH LOGIN
 Found 2 commits:
-- 4d6c0db: Add login feature (Zoe)
-- 175c978: Fix login bug (Zoe)
+- 73e7d92: Add login feature (Zoe)
+- 34beb6e: Fix login bug (Zoe)
 mini-git> SEARCH "login feature"
 Found 1 commit:
-- 4d6c0db: Add login feature (Zoe)
+- 73e7d92: Add login feature (Zoe)
 mini-git> SEARCH nothing
 Found 0 commits
 mini-git> SEARCH --author=bob
 Found 2 commits:
-- 5d48233: Add payment feature (Bob)
-- a8e5394: Merge branch 'feature' into main (Bob)
+- 5fe718b: Add payment feature (Bob)
+- 9b985b1: Merge branch 'feature' into main (Bob)
 mini-git> LOG --sort-by=author
-commit 5d48233 (Bob, 2026-12-25 15:21:19)
+commit 5fe718b (Bob, 2026-12-25 16:10:59)
     Add payment feature
-commit a8e5394 (Bob, 2026-12-25 15:21:19) [HEAD -> main]
-    Merge: 5d48233 175c978
+commit 9b985b1 (Bob, 2026-12-25 16:10:59) [HEAD -> main]
+    Merge: 5fe718b 34beb6e
     Merge branch 'feature' into main
-commit 6bf9b67 (Zoe, 2026-12-25 15:21:18)
+commit c0b2f2b (Zoe, 2026-12-25 16:10:59)
     Initial commit
-commit 4d6c0db (Zoe, 2026-12-25 15:21:18)
+commit 73e7d92 (Zoe, 2026-12-25 16:10:59)
     Add login feature
-commit 175c978 (Zoe, 2026-12-25 15:21:18) [feature]
+commit 34beb6e (Zoe, 2026-12-25 16:10:59) [feature]
     Fix login bug
 mini-git> LOG --sort-by=date
-commit 6bf9b67 (Zoe, 2026-12-25 15:21:18)
+commit c0b2f2b (Zoe, 2026-12-25 16:10:59)
     Initial commit
-commit 4d6c0db (Zoe, 2026-12-25 15:21:18)
+commit 73e7d92 (Zoe, 2026-12-25 16:10:59)
     Add login feature
-commit 175c978 (Zoe, 2026-12-25 15:21:18) [feature]
+commit 34beb6e (Zoe, 2026-12-25 16:10:59) [feature]
     Fix login bug
-commit 5d48233 (Bob, 2026-12-25 15:21:19)
+commit 5fe718b (Bob, 2026-12-25 16:10:59)
     Add payment feature
-commit a8e5394 (Bob, 2026-12-25 15:21:19) [HEAD -> main]
-    Merge: 5d48233 175c978
+commit 9b985b1 (Bob, 2026-12-25 16:10:59) [HEAD -> main]
+    Merge: 5fe718b 34beb6e
     Merge branch 'feature' into main
 mini-git> exit
 ```
@@ -157,7 +157,7 @@ $ python3 examples/no_path.py
 Initialized repository.
 Current branch: main
 Current user: Alice
-[main 2f1b450] Initial commit
+[main c4cb875] Initial commit
 No path
 ```
 
@@ -225,6 +225,7 @@ test_diff_rebuilds_both_sides ... ok
 test_add_rejects_unknown_parent_and_duplicate ... ok
 test_ancestors_of_diamond ... ok
 test_log_order_random ... ok
+test_one_search_three_directions ... ok
 작은 그래프에서 가능한 모든 경로를 늘어놓고 정답과 비교한다. ... ok
 test_path_picks_smallest_of_ties ... ok
 같은 시각, 같은 내용이고 짧은 hash가 겹쳐도 새 값을 만든다. ... ok

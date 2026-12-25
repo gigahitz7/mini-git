@@ -52,9 +52,17 @@ class CommitGraph:
         for parent in commit.parents:
             self._children[parent].append(commit.hash)
 
+    def parents(self, commit_hash):
+        """과거 방향의 이웃."""
+        return self._commits[commit_hash].parents
+
+    def children(self, commit_hash):
+        """미래 방향의 이웃."""
+        return self._children[commit_hash]
+
     def neighbors(self, commit_hash):
         """부모와 자식을 합친 이웃. 연결의 방향을 무시한다."""
-        return [*self._commits[commit_hash].parents, *self._children[commit_hash]]
+        return [*self.parents(commit_hash), *self.children(commit_hash)]
 
 
 def topological_order(graph):
@@ -68,28 +76,37 @@ def topological_order(graph):
     while ready:
         current = ready.popleft()
         order.append(graph.get(current))
-        for child in graph._children[current]:
+        for child in graph.children(current):
             waiting_parents[child] -= 1
             if waiting_parents[child] == 0:
                 ready.append(child)
     return order
 
 
-def ancestors(graph, start):
-    """start에서 부모를 따라 닿는 모든 커밋. 가까운 것부터, 자신은 뺀다. O(V + E)
+def bfs(start, neighbors):
+    """start에서 가까운 순서로 닿는 모든 커밋과 거리. {hash: 거리} O(V + E)
 
-    갈라졌다 합쳐진 역사에서는 같은 조상에 여러 길로 닿으므로 방문 표시가 필요하다.
+    neighbors는 "한 칸 옆"을 정하는 함수다. 이것만 바꾸면 탐색 방향이 바뀐다.
+        graph.parents    과거로만  → 조상
+        graph.children   미래로만  → 자손
+        graph.neighbors  양쪽 모두 → 최단 경로
+    갈라졌다 합쳐진 역사에서는 같은 커밋에 여러 길로 닿으므로, distance에 이미 있으면
+    건너뛴다. 이것이 방문 표시를 겸한다.
     """
-    seen = {start}
+    distance = {start: 0}
     queue = deque([start])
-    found = []
     while queue:
-        for parent in graph.get(queue.popleft()).parents:
-            if parent not in seen:
-                seen.add(parent)
-                queue.append(parent)
-                found.append(graph.get(parent))
-    return found
+        current = queue.popleft()
+        for neighbor in neighbors(current):
+            if neighbor not in distance:
+                distance[neighbor] = distance[current] + 1
+                queue.append(neighbor)
+    return distance
+
+
+def ancestors(graph, start):
+    """부모를 따라 닿는 모든 커밋. 가까운 것부터, 자신은 뺀다. O(V + E)"""
+    return [graph.get(found) for found in bfs(start, graph.parents) if found != start]
 
 
 def shortest_path(graph, start, goal):
@@ -100,14 +117,7 @@ def shortest_path(graph, start, goal):
     hash 길이가 모두 같으므로 칸마다 가장 작은 것을 고르면 전체 문자열도 가장 작다.
     O(V + E)
     """
-    distance = {goal: 0}
-    queue = deque([goal])
-    while queue:
-        current = queue.popleft()
-        for neighbor in graph.neighbors(current):
-            if neighbor not in distance:
-                distance[neighbor] = distance[current] + 1
-                queue.append(neighbor)
+    distance = bfs(goal, graph.neighbors)
     if start not in distance:
         return None
     path = [start]
